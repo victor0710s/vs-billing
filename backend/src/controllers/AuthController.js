@@ -1,12 +1,17 @@
 import CreateUserService from '../services/CreateUserService.js';
-import bcrypt from 'bcrypt';
+import AuthenticateService from '../services/AuthenticateService.js';
+// import crypto from 'crypto';
+// import bcrypt from 'bcrypt';
 
 class AuthController {
   // Cria a funcao assincrona SignUp que recebe req e res como parametros
   async signUp(req, res) {
     // Faz unboxing dos valores name, email e password do corpo da requisicao
     const { name, email, password } = req.body;
+    //! const token = crypto.randomBytes(32).toString('hex');
 
+    const expiresIn = new Date();
+    //! expiresIn.setHours(expiresIn.getHours() + 1); // Token expira em 1 hora
     // Cria uma nova instancia da class CreateUserService
 
     try {
@@ -23,6 +28,8 @@ class AuthController {
       return res.status(201).json({
         message: "User created successfully"
       });
+
+
     } catch (error) {
       // Em caso de erro, retorna uma resposta com status 400 (Bad Request) e a mensagem de erro
       return res.status(400).json({
@@ -31,30 +38,22 @@ class AuthController {
     }
   }
 
-  // async login(req, res) {
-  //   const { email, password } = req.body;
+  async login(req, res) {
+    const { email, password } = req.body;
 
-  //   try {
-  //     // Lógica de autenticação aqui
-  //     const user = await User.findByEmail(email);
-  //     if (!user.emailVerified) {
-  //       throw new Error("Confirme seu e-mail antes de realizar o login!");
-  //     }
+    try {
+      // Lógica de autenticação aqui
+      const user = await AuthenticateService.execute({ email, password });
+      //! if (!user.emailVerified) {
+      //!   throw new Error("Confirme seu e-mail antes de realizar o login!");
+      //! }
 
-  //     if (!user) {
-  //       return res.status(401).json({ error: "Email ou senha inválidos" });
-  //     }
+      return res.status(200).json({ message: `Login bem-sucedido. Seja bem-vindo ${user.user_name}` });
 
-  //     const passwordMatch = await bcrypt.compare(password, user.passwordHash);
-  //     if (!passwordMatch) {
-  //       return res.status(401).json({ error: "Email ou senha inválidos" });
-  //     }
-
-  //     return res.status(200).json({ message: `Login bem-sucedido. Seja bem-vindo ${user.name}` });
-  //   } catch (error) {
-  //     return res.status(400).json({ error: error.message });
-  //   }
-  // }
+    } catch (error) {
+      return res.status(400).json({ error: error.message });
+    }
+  }
 
   // async forgotPass(req, res) {
   //   const { email } = req.body;

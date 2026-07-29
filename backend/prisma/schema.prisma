@@ -16,13 +16,13 @@ model transactions {
 }
 
 model users {
-  id                       Int            @id @default(autoincrement())
-  user_name                String         @db.Char(150)
-  email                    String         @unique @db.Char(50)
-  passwordHash             String         @db.Char(200)
+  id           Int    @id @default(autoincrement())
+  user_name    String @db.VarChar(150)
+  email        String @unique @db.VarChar(50)
+  passwordHash String @db.VarChar(200)
   emailVerified            Boolean        @default(false)
   emailVerificationToken   String?         @db.Char(200)
-  emailVerificationExpires DateTime?       @db.Date
+  emailVerificationExpires DateTime?      //Somente DateTime para guardar dd/MM/YY e horas
   createdat                DateTime?      @db.Date
   transactions             transactions[]
 }
