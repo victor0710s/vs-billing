@@ -1,5 +1,7 @@
+import { toast } from "react-toastify";
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 export function SignUpForm() {
   // Cria variaveis de estado para armazenar os valores dos campos do formulario
@@ -8,6 +10,7 @@ export function SignUpForm() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   async function handleSubmit(e) {
     // Evita o comportamento padrao do formulario, que seria recarregar a pagina
@@ -39,7 +42,10 @@ export function SignUpForm() {
       }
 
       // Se a conta for criada...
-      alert("Conta criada com sucesso!");
+      toast.success("Conta criada com sucesso!");
+      setTimeout(() => {
+        navigate("/login");
+      }, 3000);
     } catch (err) {
       // Se der algum erro, exibe na tela
       setError(err.message);

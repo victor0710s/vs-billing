@@ -29,7 +29,6 @@ class AuthController {
         message: "User created successfully"
       });
 
-
     } catch (error) {
       // Em caso de erro, retorna uma resposta com status 400 (Bad Request) e a mensagem de erro
       return res.status(400).json({
@@ -48,8 +47,7 @@ class AuthController {
       //!   throw new Error("Confirme seu e-mail antes de realizar o login!");
       //! }
 
-      return res.status(200).json({ message: `Login bem-sucedido. Seja bem-vindo ${user.user_name}` });
-
+      return res.status(200).json({ message: `Seja bem-vindo, ${user.name}!` });
     } catch (error) {
       return res.status(400).json({ error: error.message });
     }

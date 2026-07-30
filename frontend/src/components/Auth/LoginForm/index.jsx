@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-
+import { toast } from "react-toastify";
 import logo from '../../../assets/images/logo.png';
 import { Link } from 'react-router-dom';
 
@@ -33,6 +33,7 @@ export function LoginForm() {
         throw new Error(data.error || "Erro ao fazer login");
       }
 
+      toast.success(data.message || "Login bem-sucedido!");
       navigate("/dashboard");
     } catch (err) {
       setError(err.message);
