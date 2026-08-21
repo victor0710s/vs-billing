@@ -9,6 +9,7 @@ import { Home } from './pages/Home';
 import { SignUp } from './pages/SignUp';
 import { ForgotPass } from './pages/ForgotPass';
 import { Dashboard } from './pages/GeneralDashboard';
+import { Transactions } from './components/Main/Transactions';
 
 export default function App() {
   return (
@@ -28,7 +29,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           {/* futuras telas */}
-          {/* <Route path="/transactions" element={<Transactions />} /> */}
+          <Route path="/transactions" element={<Transactions />} />
           {/* <Route path="/cards" element={<Cards />} /> */}
         </Route>
       </Routes>
