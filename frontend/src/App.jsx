@@ -8,8 +8,10 @@ import { Login } from './pages/Login';
 import { Home } from './pages/Home';
 import { SignUp } from './pages/SignUp';
 import { ForgotPass } from './pages/ForgotPass';
-import { Dashboard } from './pages/GeneralDashboard';
-import { Transactions } from './components/Main/Transactions';
+import { Dashboard } from './pages/Dashboard/index.jsx';
+import { Transactions } from './pages/Transactions/index.jsx';
+import { Reports } from './pages/Reports/index.jsx';
+import { Settings } from './pages/Settings/index.jsx';
 
 export default function App() {
   return (
@@ -31,6 +33,8 @@ export default function App() {
           {/* futuras telas */}
           <Route path="/transactions" element={<Transactions />} />
           {/* <Route path="/cards" element={<Cards />} /> */}
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>
 
