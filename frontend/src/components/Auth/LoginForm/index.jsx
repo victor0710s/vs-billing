@@ -34,6 +34,7 @@ export function LoginForm() {
       }
 
       toast.success(data.message || "Login bem-sucedido!");
+      localStorage.setItem("token", data.token);
       navigate("/dashboard");
     } catch (err) {
       setError(err.message);
