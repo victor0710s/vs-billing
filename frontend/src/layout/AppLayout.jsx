@@ -15,7 +15,7 @@ export function AppLayout() {
     <div className="flex h-screen bg-stone-200">
       <SideBar />
 
-      <main className="flex-1">
+      <main className="flex-1 h-screen">
         <Outlet />
       </main>
     </div>
