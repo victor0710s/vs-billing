@@ -1,6 +1,5 @@
 import bcrypt from 'bcrypt';
 import prisma from '../lib/prisma.js';
-// import User from '../models/User.js';
 
 class AuthenticateService {
   async execute({ email, password }) {
@@ -19,7 +18,13 @@ class AuthenticateService {
       throw new Error("Email ou senha inválidos");
     }
 
-    return user;
+    if (!user.emailVerified) {
+      throw new Error("Confirme seu e-mail antes de realizar o login!");
+    }
+
+    const { passwordHash, ...userWithoutPassword } = user;
+
+    return userWithoutPassword;
   }
 }
 

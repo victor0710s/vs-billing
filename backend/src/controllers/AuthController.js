@@ -43,13 +43,22 @@ class AuthController {
     try {
       // Lógica de autenticação aqui
       const user = await AuthenticateService.execute({ email, password });
-      //! if (!user.emailVerified) {
-      //!   throw new Error("Confirme seu e-mail antes de realizar o login!");
-      //! }
 
-      return res.status(200).json({ message: `Seja bem-vindo, ${user.name}!` });
+      return res.status(200).json(
+        {
+          message: `Seja bem-vindo, ${user.user_name}!`,
+          user: {
+            id: user.id,
+            name: user.user_name,
+            email: user.email,
+          }
+        });
+
     } catch (error) {
-      return res.status(400).json({ error: error.message });
+      return res.status(400).json(
+        {
+          error: error.message
+        });
     }
   }
 
