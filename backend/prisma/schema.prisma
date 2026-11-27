@@ -23,6 +23,6 @@ model users {
   emailVerified            Boolean        @default(false)
   emailVerificationToken   String?         @db.Char(200)
   emailVerificationExpires DateTime?      //Somente DateTime para guardar dd/MM/YY e horas
-  createdat                DateTime?      @db.Date
+  createdat                DateTime?      @default(now())
   transactions             transactions[]
 }
